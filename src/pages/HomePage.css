@@ -1,0 +1,1519 @@
+/* Red Poppy Design (Printango) — Adapted to Snowy Winter Backdrop + Snowflakes */
+html.homepage-scroll-active {
+  scroll-behavior: auto;
+  background: #e8f0f7;
+}
+
+.rp-root {
+  --bg: #e8f0f7;
+  --ink: #122336;
+  --muted: #3e566d;
+  --red: #d4161b;
+  --stem: #4c82ad;
+  --ice: #2468a0;
+  --ln: rgba(18, 35, 54, 0.14);
+  --card-bg: rgba(255, 255, 255, 0.72);
+  --card-bg-hover: rgba(255, 255, 255, 0.88);
+
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+.rp-root .serif,
+.rp-root h1,
+.rp-root h2,
+.rp-root h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 600;
+}
+
+/* Top 3px Scroll Progress Bar (#bar) */
+.rp-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--red);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 60;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Fixed Painterly Snowy Winter Backdrop (Kept from current design) */
+.rp-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, #eef5fb 0%, #d4e4f2 55%, #8cb0cc 100%);
+  pointer-events: none;
+}
+
+.rp-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  will-change: transform;
+}
+
+.rp-bg-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(242, 248, 254, 0.24) 0%,
+    rgba(240, 247, 254, 0.42) 52%,
+    rgba(228, 240, 250, 0.62) 100%
+  );
+}
+
+/* Fixed React Bits PixelSnow layer */
+.rp-snow-layer {
+  position: fixed !important;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Fixed Navigation Bar (exact Red Poppy layout) */
+.rp-nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: calc(16px + env(safe-area-inset-top, 0px)) clamp(18px, 4vw, 48px) 16px;
+  background: linear-gradient(rgba(232, 240, 247, 0.9), rgba(232, 240, 247, 0));
+}
+
+.rp-logo {
+  display: inline-flex;
+  align-items: baseline;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: 'Arial Black', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 900;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.rp-logo b {
+  color: var(--red);
+  font-weight: 900;
+}
+
+.rp-logo i {
+  color: #3a526a;
+  font-style: normal;
+  font-weight: 900;
+}
+
+.rp-logo--snowy {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 4px;
+  overflow: visible;
+}
+
+.rp-logo-wordmark {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: baseline;
+  font-family: 'Arial Black', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 900;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  text-shadow: 0 -1.5px 0 rgba(255, 255, 255, 0.92), 0 2px 10px rgba(56, 189, 248, 0.22);
+  pointer-events: none;
+}
+
+.rp-snow-brand-canvas {
+  position: absolute;
+  inset: -18px -26px;
+  width: calc(100% + 52px);
+  height: calc(100% + 36px);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.rp-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Exact Red Poppy Pill Buttons */
+.rp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  padding: 13px 24px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: var(--red);
+  color: #ffffff;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.2, 1), background-color 0.25s ease,
+    border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 8px 22px rgba(212, 22, 27, 0.24);
+}
+
+.rp-btn:hover {
+  transform: translateY(-3px);
+  background: #bc1116;
+  box-shadow: 0 12px 26px rgba(212, 22, 27, 0.3);
+}
+
+.rp-btn.o {
+  background: rgba(255, 255, 255, 0.52);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-color: var(--ln);
+  color: var(--ink);
+  box-shadow: none;
+}
+
+.rp-btn.o:hover {
+  border-color: var(--ink);
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 8px 20px rgba(18, 35, 54, 0.08);
+}
+
+.rp-jingle-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rp-bell-ornament {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+  transform-origin: 50% 4%;
+  filter: drop-shadow(0 5px 7px rgba(24, 16, 4, 0.28));
+  transition: transform 0.18s ease, filter 0.22s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rp-bell-ornament:hover {
+  transform: rotate(6deg) scale(1.06);
+  filter: drop-shadow(0 7px 11px rgba(180, 128, 22, 0.36));
+}
+
+.rp-bell-ornament:active {
+  transform: scale(0.96);
+}
+
+.rp-bell-svg {
+  display: block;
+  overflow: visible;
+}
+
+.rp-bell-clapper {
+  transform-origin: 32px 41px;
+}
+
+.rp-bell-ornament.is-ringing {
+  animation: rp-bell-swing 0.95s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.rp-bell-ornament.is-ringing .rp-bell-clapper {
+  animation: rp-pellet-shake 0.95s ease-in-out both;
+}
+
+@keyframes rp-bell-swing {
+  0% { transform: rotate(0deg); }
+  12% { transform: rotate(22deg); }
+  26% { transform: rotate(-18deg); }
+  40% { transform: rotate(13deg); }
+  54% { transform: rotate(-9deg); }
+  68% { transform: rotate(5deg); }
+  82% { transform: rotate(-2.5deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes rp-pellet-shake {
+  0% { transform: translateX(0); }
+  14% { transform: translateX(-5px); }
+  28% { transform: translateX(4.5px); }
+  42% { transform: translateX(-3.2px); }
+  56% { transform: translateX(2.4px); }
+  70% { transform: translateX(-1.4px); }
+  84% { transform: translateX(0.6px); }
+  100% { transform: translateX(0); }
+}
+
+.rp-jingle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rp-jingle-btn.is-playing {
+  border-color: rgba(212, 22, 27, 0.45);
+  color: var(--red);
+}
+
+.rp-btn--sm {
+  padding: 10px 18px;
+  font-size: 13px;
+}
+
+/* Main Content Layer */
+.rp-main {
+  position: relative;
+  z-index: 6;
+}
+
+/* HERO SECTION (exact Red Poppy structure) */
+.rp-hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 150px clamp(18px, 6vw, 96px) 72px;
+  overflow: hidden;
+  cursor: crosshair;
+  will-change: opacity;
+}
+
+.rp-hero-penguin {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.rp-hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.rp-hero > *:not(.rp-hero-canvas):not(.rp-hero-penguin):not(.rp-hint) {
+  position: relative;
+  z-index: 2;
+}
+
+.rp-hero h1 {
+  font-size: clamp(42px, 8.6vw, 138px);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  max-width: 1250px;
+  margin: 0 0 28px;
+  color: var(--ink);
+  text-shadow: 0 2px 24px rgba(255, 255, 255, 0.55);
+}
+
+.rp-hero h1 em {
+  color: var(--red);
+  font-style: italic;
+}
+
+.rp-hero .w {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.rp-hero .l {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.5em) rotate(4deg);
+  animation: rp-up 0.9s cubic-bezier(0.2, 0.9, 0.2, 1) forwards;
+  animation-delay: calc(var(--i) * 28ms + 150ms);
+}
+
+@keyframes rp-up {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rp-hero-sub {
+  max-width: 560px;
+  color: var(--muted);
+  margin: 0 0 30px;
+  font-size: 16px;
+  line-height: 1.65;
+  text-shadow: 0 1px 12px rgba(255, 255, 255, 0.7);
+}
+
+.rp-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.rp-hint {
+  position: absolute;
+  right: clamp(18px, 6vw, 96px);
+  bottom: 28px;
+  z-index: 3;
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  user-select: none;
+  pointer-events: none;
+  animation: rp-bob 2s ease-in-out infinite;
+}
+
+@keyframes rp-bob {
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+/* OUTLINED MARQUEE BAND (.mq) */
+.rp-mq {
+  overflow: hidden;
+  border-block: 1px solid var(--ln);
+  padding: 22px 0;
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.rp-mq-track {
+  display: inline-block;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(40px, 7vw, 96px);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgba(18, 35, 54, 0.62);
+  will-change: transform;
+}
+
+.rp-mq-track span {
+  color: var(--red);
+  -webkit-text-stroke: 0;
+  margin: 0 0.45em;
+}
+
+/* SECTIONS (exact Red Poppy container & gutters) */
+.rp-section {
+  padding: clamp(80px, 12vw, 160px) clamp(18px, 6vw, 96px);
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.rp-section h2 {
+  font-size: clamp(36px, 6vw, 88px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 18px;
+}
+
+.rp-sub {
+  max-width: 580px;
+  color: var(--muted);
+  margin: 0;
+  font-size: 16px;
+}
+
+/* Reveal Animation (.rv -> .rv.in) */
+.rp-rv {
+  opacity: 0;
+  transform: translateY(46px);
+  transition: opacity 0.9s cubic-bezier(0.2, 0.9, 0.2, 1),
+    transform 0.9s cubic-bezier(0.2, 0.9, 0.2, 1);
+  transition-delay: var(--d, 0s);
+}
+
+.rp-rv.in,
+.rp-rv[data-in='true'] {
+  opacity: 1;
+  transform: none;
+}
+
+/* HOW IT WORKS — Scroll-drawn Frost Vine + Blooming Snowflakes */
+.rp-steps {
+  position: relative;
+  padding-left: 90px;
+  margin-top: 64px;
+  display: grid;
+  gap: 28px;
+  max-width: 860px;
+}
+
+.rp-vine {
+  position: absolute;
+  left: 10px;
+  top: 0;
+  width: 40px;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.rp-vine path {
+  fill: none;
+  stroke: var(--stem);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.rp-step {
+  position: relative;
+  border: 1px solid var(--ln);
+  border-radius: 22px;
+  padding: 28px 30px;
+  background: var(--card-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 14px 36px rgba(18, 35, 54, 0.06);
+  transition: border-color 0.3s ease, background-color 0.3s ease, transform 0.9s cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 0.9s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.rp-step:hover {
+  border-color: rgba(212, 22, 27, 0.45);
+  background: var(--card-bg-hover);
+}
+
+.rp-step small {
+  display: block;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--red);
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.rp-step h3 {
+  font-size: clamp(26px, 3.4vw, 38px);
+  line-height: 1.15;
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+
+.rp-step p {
+  color: var(--muted);
+  margin: 0;
+  font-size: 15px;
+}
+
+/* Blooming Snowflake SVG (.sf — replaces Red Poppy .pp) */
+.rp-sf {
+  display: block;
+  transform: scale(0) rotate(-50deg);
+  transition: transform 1.2s cubic-bezier(0.34, 1.9, 0.5, 1) 0.2s;
+  filter: drop-shadow(0 4px 12px rgba(26, 86, 140, 0.26));
+}
+
+.rp-step .rp-sf {
+  position: absolute;
+  left: -90px;
+  top: 18px;
+  width: 60px;
+  height: 60px;
+}
+
+.rp-step.in .rp-sf,
+.rp-step[data-in='true'] .rp-sf,
+.rp-cta.in .rp-sf,
+.rp-cta[data-in='true'] .rp-sf {
+  transform: none;
+}
+
+/* TEAM GRID — Hanging Lanyard Winter Trading Cards with Snowflake Reveal */
+.rp-team {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 28px;
+  padding-top: 86px;
+  perspective: 1200px;
+}
+
+.rp-lanyard-slot {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform, opacity;
+}
+
+.rp-lanyard-strap-svg {
+  position: absolute;
+  top: -92px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 112px;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.rp-lanyard-strap-body {
+  fill: none;
+  stroke-width: 14;
+  stroke-linecap: round;
+  filter: drop-shadow(0 3px 6px rgba(36, 86, 130, 0.2));
+}
+
+.rp-lanyard-strap-stripe {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.78);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.rp-tc-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  aspect-ratio: 63 / 92;
+  user-select: none;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.rp-tc-card.is-dragging {
+  cursor: grabbing;
+  z-index: 12;
+}
+
+.rp-tc-shadow {
+  position: absolute;
+  inset: 10% 8% -4%;
+  border-radius: 20px;
+  background: rgba(18, 35, 54, 0.28);
+  filter: blur(22px);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.rp-tc-rotor {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% -18px;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Silver Metallic Clamp + Ring at top of card */
+.rp-lanyard-hardware {
+  position: absolute;
+  top: -26px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 8;
+  pointer-events: none;
+}
+
+.rp-lanyard-clamp {
+  width: 26px;
+  height: 16px;
+  border-radius: 4px 4px 6px 6px;
+  background: linear-gradient(135deg, #f8fafc 0%, #aebcc9 45%, #e2e8f0 75%, #7d8e9e 100%);
+  border: 1px solid rgba(18, 35, 54, 0.35);
+  box-shadow: 0 3px 6px rgba(18, 35, 54, 0.22);
+}
+
+.rp-lanyard-ring {
+  width: 14px;
+  height: 18px;
+  margin-top: -3px;
+  border-radius: 999px;
+  border: 3px solid #cbd5e1;
+  box-shadow: inset 0 1px 2px rgba(18, 35, 54, 0.35), 0 2px 4px rgba(18, 35, 54, 0.22);
+}
+
+.rp-tc-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rp-tc-face--back {
+  transform: rotateY(180deg);
+}
+
+.rp-tc-punch-slot {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 34px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(18, 35, 54, 0.22);
+  box-shadow: inset 0 1px 2px rgba(18, 35, 54, 0.45);
+  z-index: 6;
+  pointer-events: none;
+}
+
+/* Silver-ice metallic outer trading-card border */
+.rp-tc-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 13px 9px 9px;
+  border-radius: 20px;
+  background: linear-gradient(
+    145deg,
+    #f6fbff 0%,
+    #cfdfeb 35%,
+    #eef6fc 65%,
+    #b6cfe2 100%
+  );
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.95),
+    0 12px 28px rgba(18, 35, 54, 0.14);
+}
+
+.rp-tc-back-surface {
+  width: 100%;
+  height: 100%;
+  border-radius: 13px;
+  padding: 20px 14px 14px;
+  background: linear-gradient(160deg, #14263a 0%, #0d1c2c 60%, #17304a 100%);
+  border: 1px solid rgba(186, 230, 253, 0.28);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  color: #eef6ff;
+}
+
+.rp-tc-back-brand {
+  font-family: 'Arial Black', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 900;
+  font-size: 22px;
+  letter-spacing: -0.05em;
+}
+
+.rp-tc-back-brand b {
+  color: #ef4444;
+}
+
+.rp-tc-back-brand i {
+  color: #cbd5e1;
+  font-style: normal;
+}
+
+.rp-tc-back-emblem {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1.5px solid rgba(186, 230, 253, 0.42);
+  color: #bae6fd;
+  margin: 4px 0;
+}
+
+.rp-tc-back-code {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: #7dd3fc;
+}
+
+.rp-tc-back-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.rp-tc-back-role {
+  font-size: 11px;
+  color: rgba(226, 240, 252, 0.78);
+  line-height: 1.4;
+}
+
+.rp-tc-back-foot {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  width: 100%;
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  color: rgba(226, 240, 252, 0.58);
+}
+
+.rp-tc-surface {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 13px;
+  padding: 10px 10px 8px;
+  background: linear-gradient(
+    180deg,
+    #f4f9fe 0%,
+    #e5f1fa 52%,
+    #d7e8f6 100%
+  );
+  border: 1px solid rgba(36, 104, 160, 0.22);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Soft frost glare following cursor */
+.rp-tc-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    circle 180px at var(--gx, 50%) var(--gy, 50%),
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(186, 230, 253, 0.12) 45%,
+    transparent 75%
+  );
+}
+
+.rp-tc-card.is-hovered .rp-tc-glare {
+  opacity: 1;
+}
+
+/* Header row (like BASIC Pikachu HP 70) */
+.rp-tc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 7px;
+  position: relative;
+  z-index: 2;
+}
+
+.rp-tc-name-wrap {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.rp-tc-badge {
+  flex-shrink: 0;
+  font-size: 7.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 2px 5px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #184e80, #2b7bb8);
+  color: #ffffff;
+}
+
+.rp-tc-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(13px, 1.1vw, 15.5px);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--ink);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rp-tc-stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  flex-shrink: 0;
+  color: var(--ink);
+}
+
+.rp-tc-stat-label {
+  font-size: 7.5px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.rp-tc-stat-num {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--red);
+  line-height: 1;
+}
+
+.rp-tc-stat-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #184e80;
+  color: #e0f4ff;
+  font-size: 10px;
+  margin-left: 2px;
+}
+
+/* Framed Portrait Artwork Box with Snowflake Reveal */
+.rp-tc-art {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3.45;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #d7e6f2;
+  border: 2px solid #b5cee2;
+  box-shadow: inset 0 1px 4px rgba(18, 35, 54, 0.14);
+  flex-shrink: 0;
+}
+
+.rp-tc-initials {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 600;
+  font-size: 42px;
+  color: var(--red);
+}
+
+.rp-tc-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s cubic-bezier(0.2, 0.9, 0.2, 1), opacity 0.3s ease;
+}
+
+.rp-tc-img-base {
+  z-index: 1;
+  filter: grayscale(1) contrast(1.06) brightness(0.96);
+}
+
+.rp-tc-img-reveal {
+  z-index: 2;
+  opacity: 0;
+  filter: saturate(1.12) contrast(1.03);
+  -webkit-mask-image: radial-gradient(
+    circle 125px at var(--mx, 50%) var(--my, 50%),
+    #000 0%,
+    rgba(0, 0, 0, 0.92) 48%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle 125px at var(--mx, 50%) var(--my, 50%),
+    #000 0%,
+    rgba(0, 0, 0, 0.92) 48%,
+    transparent 100%
+  );
+}
+
+.rp-tc-card.is-hovered .rp-tc-img-reveal {
+  opacity: 1;
+  transform: scale(1.04);
+}
+
+.rp-tc-card.is-hovered .rp-tc-img-base {
+  transform: scale(1.04);
+}
+
+.rp-tc-frost-ring {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    circle 132px at var(--mx, 50%) var(--my, 50%),
+    rgba(224, 244, 255, 0.2) 0%,
+    rgba(147, 197, 253, 0.14) 44%,
+    transparent 74%
+  );
+}
+
+.rp-tc-card.is-hovered .rp-tc-frost-ring {
+  opacity: 1;
+}
+
+/* Mobile performance: replace heavy GPU backdrop-filter blurs with crisp frosted surfaces */
+@media (max-width: 768px), (pointer: coarse) {
+  .rp-nav,
+  .rp-btn.o,
+  .rp-step,
+  .animated-list--framed {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background-color: rgba(255, 255, 255, 0.9) !important;
+  }
+
+  /* Eliminate the empty gap directly below the mobile navbar */
+  .rp-nav {
+    padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+  }
+
+  .rp-hero {
+    min-height: auto;
+    justify-content: flex-start;
+    padding: calc(84px + env(safe-area-inset-top, 0px)) 20px 52px;
+  }
+
+  .rp-btn:not(.o) {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background-color: var(--red) !important;
+    color: #ffffff !important;
+  }
+
+  .rp-step {
+    box-shadow: 0 8px 20px rgba(18, 35, 54, 0.08);
+  }
+
+  .rp-bg-img {
+    will-change: auto;
+  }
+
+  .rp-mq-track {
+    animation: rp-mq-glide 24s linear infinite;
+  }
+
+  @keyframes rp-mq-glide {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  .rp-tc-rotor {
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .rp-tc-card.is-flipped .rp-tc-rotor {
+    transform: perspective(1000px) rotateY(180deg);
+  }
+
+  /* Minimal GPU-composited mobile scroll reveal (zero per-frame JS overhead) */
+  .rp-mobile-reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .rp-mobile-reveal.is-in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile / touch devices: show crisp full-color team photos cleanly (no stuck grayscale mask waiting for hover) */
+@media (hover: none), (pointer: coarse) {
+  .rp-tc-img-base {
+    filter: none !important;
+  }
+
+  .rp-tc-img-reveal {
+    display: none;
+  }
+
+  .rp-tc-frost-ring {
+    display: none;
+  }
+}
+
+.rp-tc-snow-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* Silver info strip below artwork */
+.rp-tc-strip {
+  margin-top: 6px;
+  padding: 2.5px 6px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #c8dced, #eaf4fc, #c8dced);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  font-size: 7px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: #2f4b66;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Lower Role Section (where attack name & text go) */
+.rp-tc-role-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 4px 6px;
+}
+
+.rp-tc-role-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.rp-tc-role-orb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #d4161b, #ef4444);
+  color: #ffffff;
+  font-size: 11px;
+  box-shadow: 0 3px 8px rgba(212, 22, 27, 0.24);
+}
+
+.rp-tc-role-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.22;
+  color: var(--ink);
+}
+
+.rp-tc-bio {
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Bottom card footer */
+.rp-tc-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 6px;
+  border-top: 1px solid rgba(18, 35, 54, 0.12);
+  font-size: 8.5px;
+  color: var(--muted);
+  letter-spacing: 0.03em;
+}
+
+/* FAQ ACCORDION — React Bits <AnimatedList animation="slide" /> */
+.rp-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 60;
+  pointer-events: none;
+  background: rgba(18, 35, 54, 0.06);
+}
+
+.rp-scroll-progress-bar {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #38bdf8 0%, #0284c7 45%, #d4161b 100%);
+}
+
+.rp-faq-list-wrap {
+  position: relative;
+  width: min(100%, 860px);
+  margin-top: 92px;
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+  .rp-faq-list-wrap {
+    margin-top: 40px;
+  }
+}
+
+.rp-faq-animated-item {
+  display: block !important;
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.rp-faq-row-inner {
+  width: 100%;
+}
+
+.rp-faq-btn {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  background: none;
+  border: none;
+  padding: 22px 26px;
+  text-align: left;
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.rp-faq-row-inner.open .rp-q-plus {
+  transform: rotate(45deg);
+  color: var(--red);
+}
+
+.rp-faq-row-inner.open .rp-a {
+  grid-template-rows: 1fr;
+}
+
+.rp-q-plus {
+  font-size: 26px;
+  line-height: 1;
+  color: var(--muted);
+  flex-shrink: 0;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.rp-q.open .rp-q-plus {
+  transform: rotate(45deg);
+  color: var(--red);
+}
+
+.rp-a {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s ease;
+}
+
+.rp-q.open .rp-a {
+  grid-template-rows: 1fr;
+}
+
+.rp-a > div {
+  overflow: hidden;
+}
+
+.rp-a p {
+  padding: 0 26px 24px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* BOTTOM CTA (#go) — Skip the queue + 3D Floating Printer Showcase */
+.rp-cta {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.rp-cta .rp-sf {
+  width: 110px;
+  height: 110px;
+}
+
+.rp-cta .rp-sub {
+  text-align: center;
+}
+
+.rp-printer-stage {
+  position: relative;
+  width: min(760px, 94vw);
+  height: clamp(320px, 44vh, 420px);
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  will-change: transform, opacity;
+}
+
+.rp-printer-svg-wrap {
+  position: relative;
+  z-index: 2;
+  width: min(350px, 76vw);
+  filter: drop-shadow(0 18px 34px rgba(18, 35, 54, 0.16));
+}
+
+.rp-printer-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.rp-doc-sheet {
+  position: absolute;
+  z-index: 3;
+  width: 108px;
+  padding: 10px 10px 9px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1.5px solid rgba(18, 35, 54, 0.16);
+  box-shadow: 0 12px 26px rgba(18, 35, 54, 0.11);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.rp-doc-head {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.rp-doc-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.rp-doc-name {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.rp-doc-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rp-doc-lines span {
+  display: block;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(62, 86, 109, 0.24);
+}
+
+.rp-doc-tag {
+  align-self: flex-start;
+  margin-top: 2px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(212, 22, 27, 0.08);
+  color: var(--red);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 640px) {
+  .rp-doc-sheet {
+    width: 82px;
+    padding: 7px;
+  }
+
+  .rp-doc-name {
+    font-size: 7.5px;
+  }
+}
+
+/* FOOTER + Subtle Ocean Wave Strip for SurfingPenguin */
+.rp-footer-wrap {
+  position: relative;
+  z-index: 6;
+}
+
+.rp-footer {
+  position: relative;
+  border-top: 1px solid var(--ln);
+  margin: 0 clamp(18px, 6vw, 96px);
+  padding: 26px 0 36px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.rp-footer-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.rp-footer-link:hover {
+  color: var(--red);
+}
+
+.hp-footer-water {
+  position: relative;
+  width: 100%;
+  height: 136px;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(56, 189, 248, 0) 0%,
+    rgba(56, 189, 248, 0.14) 24%,
+    rgba(15, 41, 66, 0.85) 100%
+  );
+}
+
+.rp-wave-svg {
+  position: absolute;
+  bottom: 0;
+  left: -5%;
+  width: 110%;
+  height: 100%;
+  display: block;
+}
+
+.rp-wave-svg--back {
+  animation: rp-wave-sway 7s ease-in-out infinite;
+}
+
+.rp-wave-svg--front {
+  animation: rp-wave-sway 5s ease-in-out infinite reverse;
+}
+
+@keyframes rp-wave-sway {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-2.5%);
+  }
+}
+
+@media (max-width: 640px) {
+  .hp-footer-water {
+    height: 108px;
+  }
+}
+
+/* Responsive Breakpoints (matching Red Poppy) */
+@media (max-width: 980px) {
+  .rp-team {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 112px;
+  }
+}
+
+@media (max-width: 560px) {
+  .rp-team {
+    grid-template-columns: 1fr;
+  }
+
+  .rp-steps {
+    padding-left: 64px;
+  }
+
+  .rp-step .rp-sf {
+    left: -64px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .rp-vine {
+    left: 2px;
+  }
+
+  .rp-hint {
+    display: none;
+  }
+
+  .rp-btn--hide-xs {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.homepage-scroll-active {
+    scroll-behavior: auto;
+  }
+
+  .rp-root *,
+  .rp-root *::before,
+  .rp-root *::after {
+    animation-duration: 0.01ms !important;
+    transition: none !important;
+  }
+
+  .rp-rv,
+  .rp-hero .l {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .rp-sf {
+    transform: none !important;
+  }
+}

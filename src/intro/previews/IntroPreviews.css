@@ -1,0 +1,392 @@
+/* Shared styles for all standalone 2D Printango intro previews */
+.ip-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, #f5faff 0%, #e4f0fb 56%, #d0e4f6 100%);
+  clip-path: inset(0% 0% 0% 0%);
+  user-select: none;
+}
+
+.ip-stage--embedded {
+  position: absolute;
+  z-index: 10;
+  border-radius: inherit;
+}
+
+.ip-stage--frost-bg {
+  background: radial-gradient(circle at 50% 45%, #eef7ff 0%, #d8eaf8 58%, #bed9ef 100%);
+}
+
+.ip-svg {
+  width: min(94vw, 820px);
+  height: auto;
+  max-height: 76vh;
+  overflow: visible;
+  filter: drop-shadow(0 18px 36px rgba(18, 35, 54, 0.08));
+}
+
+.ip-stage--embedded .ip-svg {
+  width: min(92%, 780px);
+  max-height: 82%;
+}
+
+.ip-wordmark-serif {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.ip-tagline-mono {
+  font-family: 'DM Mono', monospace;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  fill: #4c647c;
+}
+
+/* Pre-GSAP opacity: 0 guards to prevent first-frame flash */
+.ip-hidden {
+  opacity: 0;
+}
+
+/* Ambient falling snowflakes inside previews */
+.ip-snow-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ip-snow-dot {
+  position: absolute;
+  top: -14px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.25);
+  animation: ip-snow-fall linear infinite;
+}
+
+@keyframes ip-snow-fall {
+  0% {
+    transform: translate3d(0, -10px, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  88% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(18px, 105vh, 0);
+    opacity: 0;
+  }
+}
+
+/* Minimal floating controls when played fullscreen */
+.ip-controls {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(18, 35, 54, 0.1);
+  box-shadow: 0 8px 24px rgba(18, 35, 54, 0.08);
+  z-index: 20;
+}
+
+.ip-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #122336;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.ip-ctrl-btn:hover {
+  background: rgba(18, 35, 54, 0.07);
+}
+
+.ip-ctrl-btn--primary {
+  background: #122336;
+  color: #ffffff;
+}
+
+.ip-ctrl-btn--primary:hover {
+  background: #d4161b;
+  color: #ffffff;
+}
+
+.ip-ctrl-btn--pulse {
+  background: rgba(56, 189, 248, 0.22);
+  color: #0369a1;
+  animation: ip-sound-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes ip-sound-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(56, 189, 248, 0);
+  }
+}
+
+/* Live-site intro controls float above the full-screen overlay */
+.ip-controls--site {
+  position: fixed;
+  z-index: 10001;
+  animation: ip-controls-in 400ms ease 300ms both;
+}
+
+@keyframes ip-controls-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* Airy whitish Aurora Frost "Step Inside" entry gate with free-floating origami P-penguin logo */
+.ip-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 10002;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow: hidden;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.96) 0%, rgba(235, 245, 253, 0.86) 40%, transparent 74%),
+    linear-gradient(168deg, #f6faff 0%, #dcebf7 48%, #b8d6ef 100%);
+  animation: ip-gate-fade 360ms ease both;
+}
+
+@keyframes ip-gate-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.ip-gate-aurora {
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+  filter: blur(56px);
+  z-index: 0;
+}
+
+.ip-gate-aurora--a {
+  top: -12%;
+  left: -8%;
+  width: min(72vw, 680px);
+  height: min(38vh, 320px);
+  background: linear-gradient(90deg, rgba(125, 211, 252, 0.55), rgba(56, 189, 248, 0.4), rgba(94, 234, 212, 0.34));
+  animation: ip-aurora-drift-a 9s ease-in-out infinite;
+}
+
+.ip-gate-aurora--b {
+  bottom: -10%;
+  right: -6%;
+  width: min(68vw, 620px);
+  height: min(34vh, 280px);
+  background: linear-gradient(270deg, rgba(186, 230, 253, 0.72), rgba(165, 243, 252, 0.46), rgba(254, 205, 211, 0.36));
+  animation: ip-aurora-drift-b 11s ease-in-out infinite;
+}
+
+.ip-gate-aurora--c {
+  top: 14%;
+  right: 6%;
+  width: min(44vw, 380px);
+  height: min(26vh, 220px);
+  background: linear-gradient(215deg, rgba(224, 242, 254, 0.85), rgba(125, 211, 252, 0.32), transparent);
+  animation: ip-aurora-drift-a 12s ease-in-out -4s infinite;
+}
+
+@keyframes ip-aurora-drift-a {
+  0%, 100% { transform: translate3d(-8%, -4%, 0) rotate(-6deg) scale(1); opacity: 0.72; }
+  50% { transform: translate3d(10%, 6%, 0) rotate(4deg) scale(1.12); opacity: 0.96; }
+}
+
+@keyframes ip-aurora-drift-b {
+  0%, 100% { transform: translate3d(8%, 4%, 0) rotate(8deg) scale(1.04); opacity: 0.62; }
+  50% { transform: translate3d(-10%, -5%, 0) rotate(-5deg) scale(0.95); opacity: 0.9; }
+}
+
+.ip-gate-snow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ip-gate-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.ip-gate-orbit-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(220px, 54vw, 290px);
+  height: clamp(220px, 54vw, 290px);
+  margin-bottom: 22px;
+}
+
+.ip-gate-halo {
+  position: absolute;
+  width: 74%;
+  height: 74%;
+  border-radius: 999px;
+  background: linear-gradient(45deg, rgba(56, 189, 248, 0.36), rgba(255, 255, 255, 0.95), rgba(186, 230, 253, 0.56));
+  filter: blur(22px);
+  animation: ip-gate-halo-breath 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes ip-gate-halo-breath {
+  0%, 100% { transform: scale(0.92); opacity: 0.55; }
+  50% { transform: scale(1.1); opacity: 0.92; }
+}
+
+.ip-gate-ring-outer {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  color: rgba(2, 132, 199, 0.35);
+  animation: ip-gate-spin-cw 26s linear infinite;
+  pointer-events: none;
+}
+
+.ip-gate-ring-inner {
+  position: absolute;
+  width: 84%;
+  height: 84%;
+  animation: ip-gate-spin-ccw 19s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes ip-gate-spin-cw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ip-gate-spin-ccw {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.ip-gate-logo-float {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: ip-gate-float 4.5s ease-in-out infinite;
+}
+
+@keyframes ip-gate-float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-9px) scale(1.02); }
+}
+
+.ip-gate-logo-img {
+  width: clamp(134px, 32vw, 178px);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 16px 24px rgba(18, 35, 54, 0.18));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.ip-gate-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 34px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0f2942 0%, #12395b 52%, #0c4a6e 100%);
+  color: #ffffff;
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow:
+    0 14px 34px rgba(14, 116, 168, 0.36),
+    0 0 0 1px rgba(255, 255, 255, 0.65);
+  transition: transform 0.18s ease, filter 0.2s ease, box-shadow 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ip-gate-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px) scale(1.02);
+  box-shadow:
+    0 18px 40px rgba(14, 116, 168, 0.44),
+    0 0 0 1px rgba(255, 255, 255, 0.85);
+}
+
+.ip-gate-btn:active {
+  transform: scale(0.96);
+}
+
+.ip-gate-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 44%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.48), transparent);
+  animation: ip-gate-shimmer 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes ip-gate-shimmer {
+  0% { transform: translateX(-150%) skewX(-20deg); }
+  100% { transform: translateX(280%) skewX(-20deg); }
+}
+
+.ip-gate-arrow {
+  color: #7dd3fc;
+  transition: transform 0.2s ease;
+}
+
+.ip-gate-btn:hover .ip-gate-arrow {
+  transform: translateX(3px);
+}
