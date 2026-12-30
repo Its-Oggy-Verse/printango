@@ -1,0 +1,410 @@
+/* ==========================================================
+   3D SCROLL-DRIVEN PRINTANGO PRINTER
+   Pure GPU-accelerated CSS 3D (preserve-3d) — 60fps on mobile
+   ========================================================== */
+
+.pt-p3d-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: clamp(14px, 2.4vh, 26px);
+  width: 100%;
+}
+
+.pt-p3d-scene {
+  position: relative;
+  width: 300px;
+  height: 290px;
+  perspective: 980px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.pt-p3d-body {
+  position: relative;
+  width: 248px;
+  height: 92px;
+  margin-top: 52px;
+  transform-style: preserve-3d;
+  transform: rotateX(-17deg) rotateY(-22deg);
+  will-change: transform;
+}
+
+.pt-p3d-shadow {
+  position: absolute;
+  width: 276px;
+  height: 154px;
+  left: -14px;
+  top: 48px;
+  border-radius: 28px;
+  background: radial-gradient(
+    ellipse,
+    rgba(18, 38, 60, 0.28) 0%,
+    rgba(18, 38, 60, 0.08) 54%,
+    transparent 76%
+  );
+  transform: rotateX(90deg) translateZ(-76px);
+  pointer-events: none;
+}
+
+.pt-p3d-face {
+  position: absolute;
+  backface-visibility: hidden;
+}
+
+.pt-p3d-front {
+  width: 248px;
+  height: 92px;
+  transform: translateZ(70px);
+  border-radius: 14px 14px 12px 12px;
+  background: linear-gradient(180deg, #1b3450 0%, #12263c 64%, #0b1929 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  padding: 12px 14px;
+}
+
+.pt-p3d-top {
+  width: 248px;
+  height: 140px;
+  top: -24px;
+  transform: rotateX(90deg) translateZ(46px);
+  border-radius: 14px;
+  background: linear-gradient(135deg, #2d4d70 0%, #1d3957 52%, #13283f 100%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.pt-p3d-top-slot {
+  width: 158px;
+  height: 14px;
+  border-radius: 999px;
+  background: #060f19;
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.85);
+  margin-top: -18px;
+}
+
+.pt-p3d-etch {
+  margin-top: 22px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.26);
+}
+
+.pt-p3d-right {
+  width: 140px;
+  height: 92px;
+  left: 54px;
+  transform: rotateY(90deg) translateZ(124px);
+  border-radius: 12px;
+  background: linear-gradient(180deg, #102236 0%, #091523 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.pt-p3d-left {
+  width: 140px;
+  height: 92px;
+  left: 54px;
+  transform: rotateY(-90deg) translateZ(124px);
+  border-radius: 12px;
+  background: linear-gradient(180deg, #254466 0%, #162e49 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.pt-p3d-back {
+  width: 248px;
+  height: 92px;
+  transform: rotateY(180deg) translateZ(70px);
+  border-radius: 12px;
+  background: #0a1726;
+}
+
+/* Angled Rear Input Paper Tray */
+.pt-p3d-in-tray {
+  position: absolute;
+  width: 154px;
+  height: 66px;
+  left: 47px;
+  top: -54px;
+  transform-style: preserve-3d;
+  transform: translateZ(-12px) rotateX(-14deg);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.pt-p3d-tray-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px 10px 0 0;
+  background: linear-gradient(180deg, #294768, #162d47);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  transform: translateZ(-4px);
+}
+
+.pt-p3d-in-sheet {
+  position: relative;
+  width: 132px;
+  height: 62px;
+  border-radius: 5px 5px 0 0;
+  background: linear-gradient(180deg, #ffffff 0%, #edf4fb 100%);
+  border: 1px solid #cbd5e1;
+  padding: 8px 10px;
+  box-shadow: 0 -4px 12px rgba(18, 38, 60, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  will-change: transform;
+}
+
+.pt-p3d-in-label {
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+}
+
+.pt-p3d-in-line {
+  display: block;
+  height: 4px;
+  border-radius: 3px;
+  background: #e2e8f0;
+  margin-top: 5px;
+}
+
+.pt-p3d-in-line.w1 { width: 78px; }
+.pt-p3d-in-line.w2 { width: 52px; }
+
+/* Front Panel */
+.pt-p3d-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pt-p3d-lcd {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: #06121f;
+  border: 1px solid rgba(44, 183, 240, 0.4);
+  border-radius: 8px;
+  padding: 4px 9px;
+  min-width: 136px;
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #7dd3fc;
+  box-shadow: inset 0 0 12px rgba(44, 183, 240, 0.14);
+}
+
+.pt-p3d-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #2cb7f0;
+  box-shadow: 0 0 10px #2cb7f0;
+  flex-shrink: 0;
+}
+
+.pt-p3d-pct {
+  margin-left: auto;
+}
+
+.pt-p3d-btns {
+  display: flex;
+  gap: 6px;
+}
+
+.pt-p3d-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.pt-p3d-dot.cyan {
+  background: #2cb7f0;
+  box-shadow: 0 0 8px rgba(44, 183, 240, 0.6);
+}
+
+.pt-p3d-dot.red {
+  background: #d9161b;
+  box-shadow: 0 0 8px rgba(217, 22, 27, 0.6);
+}
+
+/* Front Slot + Printhead Beam */
+.pt-p3d-slot {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 12px;
+  height: 13px;
+  border-radius: 999px;
+  background: #040b14;
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.95);
+  overflow: hidden;
+}
+
+.pt-p3d-beam {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  width: 46px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #2cb7f0, #ffffff, #2cb7f0, transparent);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Emerging 3D Angled Printed Sheet */
+.pt-p3d-out-wrap {
+  position: absolute;
+  left: 34px;
+  top: 72px;
+  width: 180px;
+  height: 196px;
+  transform: translateZ(72px) rotateX(18deg);
+  transform-origin: top center;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.pt-p3d-out-sheet {
+  width: 174px;
+  height: 188px;
+  margin: 0 auto;
+  background: linear-gradient(180deg, #f8fbff 0%, #ffffff 28%, #f1f6fc 100%);
+  border: 1px solid rgba(18, 38, 60, 0.14);
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 18px 34px rgba(18, 38, 60, 0.22);
+  padding: 14px 13px 11px;
+  text-align: left;
+  transform: translateY(-188px);
+  will-change: transform;
+  position: relative;
+}
+
+.pt-p3d-s-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1.5px solid #e2e8f0;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+}
+
+.pt-p3d-s-logo {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #12263c;
+}
+
+.pt-p3d-s-logo b {
+  color: #d9161b;
+}
+
+.pt-p3d-s-tag {
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 8.5px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #e0f2fe;
+  color: #0284c7;
+}
+
+.pt-p3d-cmyk {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 9px;
+}
+
+.pt-p3d-cmyk span {
+  height: 6px;
+  flex: 1;
+  border-radius: 3px;
+}
+
+.pt-p3d-s-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #12263c;
+}
+
+.pt-p3d-s-sub {
+  font-size: 9px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.pt-p3d-s-lines {
+  margin-top: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 4.5px;
+}
+
+.pt-p3d-s-lines span {
+  display: block;
+  height: 4.5px;
+  border-radius: 3px;
+  background: #e2e8f0;
+}
+
+.pt-p3d-s-foot {
+  margin-top: 12px;
+  padding-top: 7px;
+  border-top: 1px dashed #cbd5e1;
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  font-weight: 700;
+  color: #12263c;
+}
+
+.pt-p3d-stamp {
+  position: absolute;
+  right: 10px;
+  bottom: 30px;
+  padding: 3px 7px;
+  border: 2px solid #10b981;
+  border-radius: 6px;
+  background: rgba(236, 253, 245, 0.95);
+  color: #059669;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  transform: rotate(-9deg) scale(1.55);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.pt-p3d-hint {
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #0284c7;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(44, 183, 240, 0.35);
+  padding: 5px 14px;
+  border-radius: 999px;
+  box-shadow: 0 6px 16px rgba(18, 38, 60, 0.07);
+}
+
+@media (max-width: 560px) {
+  .pt-p3d-scene {
+    height: 252px;
+    transform: scale(0.86);
+    transform-origin: top center;
+  }
+}
