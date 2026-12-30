@@ -162,6 +162,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onReplayIntro, introActive =
   const [menuOpen, setMenuOpen] = useState<boolean>(false);
   const [activeStep, setActiveStep] = useState<number>(0);
   const [showTopBtn, setShowTopBtn] = useState(false);
+  const [isMobileView, setIsMobileView] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth <= 680 : false
+  );
+
+  useEffect(() => {
+    const onResize = () => setIsMobileView(window.innerWidth <= 680);
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
   const rootRef = useRef<HTMLDivElement | null>(null);
   const progressRef = useRef<HTMLDivElement | null>(null);
@@ -810,14 +819,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onReplayIntro, introActive =
               items={galleryItems}
               controlRef={galleryControlRef}
               captureWheel={false}
-              bend={2.5}
+              bend={isMobileView ? 0.75 : 2.5}
               textColor="#12263c"
               borderRadius={0.06}
-              itemSize={0.95}
+              itemSize={isMobileView ? 1.18 : 0.95}
               itemAspect={0.8}
-              gap={0.28}
-              wave={0.85}
-              fadeEdges={0.1}
+              gap={isMobileView ? 0.22 : 0.28}
+              wave={isMobileView ? 0.45 : 0.85}
+              fadeEdges={isMobileView ? 0.03 : 0.1}
               shadow={0.22}
               scrollSpeed={1.9}
               scrollEase={0.08}

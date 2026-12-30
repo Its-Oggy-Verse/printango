@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { ArrowRight, FastForward, Volume2, VolumeX } from 'lucide-react';
+import { FastForward, Volume2, VolumeX } from 'lucide-react';
 import { audioEngine } from './audioEngine';
 import { isIntroSfxRunning, stopIntroSfx, unlockIntroSfx } from './introSfx';
 import SnowflakeMorphIntro from './previews/SnowflakeMorphIntro';
@@ -12,16 +12,13 @@ interface SiteIntroProps {
 
 /**
  * Live site intro:
- * 1. Shows the airy whitish Aurora Frost "Step Inside" gate featuring the
- *    free-floating origami P-penguin logo (no square box) + orbiting ice rings.
- * 2. One tap/click unlocks Web Audio synchronously inside the real user gesture
- *    so the Snowflake → Paper → Logo Morph intro plays with 100% synced sound
- *    on BOTH mobile & desktop — and hands off automatically to Jingle Bells.
+ * 1. Shows a sleek ~1.4s Printango loading animation (origami P-penguin + segmented progress bar 0% -> 100%).
+ * 2. Automatically launches straight into the Snowflake -> Paper -> Logo Morph intro with no click required.
  */
 export const SiteIntro: React.FC<SiteIntroProps> = ({ onComplete }) => {
   const doneRef = useRef(false);
-  const snowCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const [entered, setEntered] = useState<boolean>(false);
+  const [loadPct, setLoadPct] = useState<number>(0);
   const [muted, setMuted] = useState<boolean>(() => audioEngine.isMuted());
   const [runKey, setRunKey] = useState<number>(0);
 
@@ -33,7 +30,7 @@ export const SiteIntro: React.FC<SiteIntroProps> = ({ onComplete }) => {
     onComplete?.();
   }, [onComplete]);
 
-  // Lock page scroll while gate or intro overlay is active
+  // Lock page scroll while loader or intro overlay is active
   useEffect(() => {
     doneRef.current = false;
     gsap.ticker.lagSmoothing(0);
@@ -55,104 +52,33 @@ export const SiteIntro: React.FC<SiteIntroProps> = ({ onComplete }) => {
     };
   }, [finish]);
 
-  // Clearly visible icy snowfall (frost-blue bokeh + crisp white flakes + tiny 6-point crystals)
+  // Smooth ~1.4s loading animation -> direct auto-entry into SnowflakeMorphIntro
   useEffect(() => {
     if (entered) return;
-    const canvas = snowCanvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const obj = { pct: 0 };
 
-    const flakes = Array.from({ length: 58 }, (_, i) => ({
-      x: Math.random(),
-      y: Math.random(),
-      r: 1.8 + Math.random() * 3.4,
-      vy: 0.0014 + Math.random() * 0.0026,
-      vx: (Math.random() - 0.5) * 0.0008,
-      driftPhase: Math.random() * Math.PI * 2,
-      driftAmp: 0.00035 + Math.random() * 0.00045,
-      a: 0.52 + Math.random() * 0.42,
-      rot: Math.random() * Math.PI * 2,
-      rotSpeed: (Math.random() - 0.5) * 0.018,
-      kind: i % 5 === 0 ? 'crystal' : i % 3 === 0 ? 'blue' : 'white',
-    }));
+    const tween = gsap.to(obj, {
+      pct: 100,
+      duration: reduced ? 0.25 : 1.35,
+      ease: 'power2.inOut',
+      onUpdate: () => setLoadPct(Math.round(obj.pct)),
+      onComplete: () => {
+        void audioEngine.unlock().catch(() => {});
+        void unlockIntroSfx().catch(() => {});
+        window.setTimeout(() => {
+          setEntered(true);
+          setRunKey((k) => k + 1);
+        }, 140);
+      },
+    });
 
-    let raf = 0;
-    const resize = () => {
-      const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
-      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-
-    resize();
-    window.addEventListener('resize', resize);
-
-    const drawCrystal = (x: number, y: number, r: number, rot: number, alpha: number) => {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(rot);
-      ctx.strokeStyle = `rgba(14, 165, 233, ${alpha * 0.72})`;
-      ctx.lineWidth = 1.15;
-      ctx.lineCap = 'round';
-      for (let k = 0; k < 3; k++) {
-        ctx.rotate(Math.PI / 3);
-        ctx.beginPath();
-        ctx.moveTo(0, -r * 1.45);
-        ctx.lineTo(0, r * 1.45);
-        ctx.stroke();
-      }
-      ctx.restore();
-    };
-
-    const draw = () => {
-      const w = canvas.getBoundingClientRect().width;
-      const h = canvas.getBoundingClientRect().height;
-      ctx.clearRect(0, 0, w, h);
-
-      for (const f of flakes) {
-        f.driftPhase += 0.022;
-        f.y += f.vy;
-        f.x += f.vx + Math.sin(f.driftPhase) * f.driftAmp;
-        f.rot += f.rotSpeed;
-        if (f.y > 1.05) {
-          f.y = -0.05;
-          f.x = Math.random();
-        }
-        if (f.x > 1.05) f.x = -0.05;
-        if (f.x < -0.05) f.x = 1.05;
-
-        const px = f.x * w;
-        const py = f.y * h;
-
-        if (f.kind === 'crystal') {
-          drawCrystal(px, py, f.r + 1.2, f.rot, f.a);
-        } else {
-          ctx.beginPath();
-          ctx.arc(px, py, f.r, 0, Math.PI * 2);
-          if (f.kind === 'blue') {
-            ctx.fillStyle = `rgba(125, 211, 252, ${f.a * 0.72})`;
-          } else {
-            ctx.fillStyle = `rgba(255, 255, 255, ${f.a})`;
-            ctx.strokeStyle = `rgba(56, 189, 248, ${f.a * 0.35})`;
-            ctx.lineWidth = 0.8;
-            ctx.stroke();
-          }
-          ctx.fill();
-        }
-      }
-      raf = requestAnimationFrame(draw);
-    };
-
-    raf = requestAnimationFrame(draw);
     return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener('resize', resize);
+      tween.kill();
     };
   }, [entered]);
 
-  // Once entered, auto-finish quickly for reduced-motion users
+  // Auto-finish quickly for reduced-motion users
   useEffect(() => {
     if (!entered) return;
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -160,15 +86,6 @@ export const SiteIntro: React.FC<SiteIntroProps> = ({ onComplete }) => {
     const timer = window.setTimeout(finish, 600);
     return () => window.clearTimeout(timer);
   }, [entered, finish]);
-
-  const handleEnter = useCallback(() => {
-    // Synchronously unlock Web Audio right inside the real user gesture!
-    void audioEngine.unlock().catch(() => {});
-    void unlockIntroSfx().then(() => {
-      setEntered(true);
-      setRunKey((k) => k + 1);
-    });
-  }, []);
 
   const handleSoundClick = useCallback(() => {
     setMuted((m) => {
@@ -188,30 +105,41 @@ export const SiteIntro: React.FC<SiteIntroProps> = ({ onComplete }) => {
   }, []);
 
   if (!entered) {
+    const litBars = Math.round((loadPct / 100) * 18);
     return (
-      <div className="ip-gate" data-intro="printango-aurora-gate">
-        <div className="ip-gate-aurora ip-gate-aurora--a" aria-hidden="true" />
-        <div className="ip-gate-aurora ip-gate-aurora--b" aria-hidden="true" />
-        <div className="ip-gate-aurora ip-gate-aurora--c" aria-hidden="true" />
-        <canvas ref={snowCanvasRef} className="ip-gate-snow" aria-hidden="true" />
-
-        <div className="ip-gate-content">
-          <div className="ip-gate-orbit-wrap">
-            <div className="ip-gate-halo" aria-hidden="true" />
-
-            <svg className="ip-gate-ring-outer" viewBox="0 0 220 220" fill="none" aria-hidden="true">
-              <circle cx="110" cy="110" r="98" stroke="currentColor" strokeWidth="1.2" strokeDasharray="6 9" />
-              <circle cx="110" cy="12" r="4" fill="#38bdf8" />
-              <circle cx="208" cy="110" r="3.4" fill="#d4161b" />
-              <circle cx="110" cy="208" r="2.8" fill="#122336" opacity="0.7" />
+      <div
+        className="ip-gate"
+        data-intro="printango-loader"
+        style={{
+          background:
+            'radial-gradient(ellipse at 50% 42%, #faf8f3 0%, #f1efe9 65%, #e7e4dc 100%)',
+        }}
+      >
+        <div
+          className="ip-gate-content"
+          style={{ gap: '20px', maxWidth: '300px', width: '82vw' }}
+        >
+          <div className="ip-gate-orbit-wrap" style={{ width: '150px', height: '150px' }}>
+            <svg
+              className="ip-gate-ring-outer"
+              viewBox="0 0 220 220"
+              fill="none"
+              aria-hidden="true"
+              style={{ color: 'rgba(18, 38, 60, 0.22)' }}
+            >
+              <circle
+                cx="110"
+                cy="110"
+                r="98"
+                stroke="currentColor"
+                strokeWidth="1.4"
+                strokeDasharray="6 9"
+              />
+              <circle cx="110" cy="12" r="4.5" fill="#2cb7f0" />
+              <circle cx="208" cy="110" r="3.8" fill="#d9161b" />
             </svg>
 
-            <svg className="ip-gate-ring-inner" viewBox="0 0 180 180" fill="none" aria-hidden="true">
-              <path d="M90 10 A80 80 0 0 1 170 90" stroke="#ffffff" strokeWidth="2.4" strokeLinecap="round" opacity="0.95" />
-              <path d="M90 170 A80 80 0 0 1 10 90" stroke="#38bdf8" strokeWidth="1.8" strokeLinecap="round" opacity="0.65" />
-            </svg>
-
-            <div className="ip-gate-logo-float">
+            <div className="ip-gate-logo-float" style={{ width: '82px', height: '82px' }}>
               <img
                 src="/assets/printango-p-logo.png"
                 alt="Printango logo"
@@ -221,15 +149,60 @@ export const SiteIntro: React.FC<SiteIntroProps> = ({ onComplete }) => {
             </div>
           </div>
 
-          <button
-            type="button"
-            className="ip-gate-btn"
-            onClick={handleEnter}
-            aria-label="Step inside Printango"
-          >
-            <span>Step Inside</span>
-            <ArrowRight size={16} className="ip-gate-arrow" />
-          </button>
+          <div style={{ width: '100%' }}>
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'baseline',
+                marginBottom: '8px',
+                fontFamily: "'Inter', system-ui, sans-serif",
+                fontSize: '12px',
+                fontWeight: 700,
+                letterSpacing: '0.1em',
+                textTransform: 'uppercase',
+                color: '#12263c',
+              }}
+            >
+              <span>
+                <b style={{ color: '#d9161b' }}>P</b>RINTANGO
+              </span>
+              <span style={{ color: '#0284c7', fontVariantNumeric: 'tabular-nums' }}>
+                {loadPct}%
+              </span>
+            </div>
+
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(18, 1fr)',
+                gap: '3px',
+                height: '10px',
+              }}
+              role="progressbar"
+              aria-valuenow={loadPct}
+              aria-valuemin={0}
+              aria-valuemax={100}
+            >
+              {Array.from({ length: 18 }).map((_, idx) => (
+                <i
+                  key={idx}
+                  style={{
+                    display: 'block',
+                    borderRadius: '2px',
+                    transform: 'skewX(-18deg)',
+                    background:
+                      idx < litBars
+                        ? idx > 13
+                          ? '#d9161b'
+                          : '#2cb7f0'
+                        : 'rgba(18, 38, 60, 0.12)',
+                    transition: 'background-color 0.12s ease',
+                  }}
+                />
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     );
